@@ -22,7 +22,6 @@
             background: white;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 4px 15px #00000015;
         }
     </style>
 </head>
@@ -35,13 +34,33 @@
 </div>
 
 <script>
-    const destino =
-        "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf";
+    const estado = document.getElementById("estado");
 
-    document.getElementById("estado").textContent =
-        "Abriendo documento de prueba...";
+    try {
+        const destino = new URL(
+            decodeURIComponent(location.hash.substring(1))
+        );
 
-    window.location.replace(destino);
+        if (
+            destino.origin !== "https://app.powerbi.com" ||
+            !/^\/groups\/[^/]+\/rdlreports\/[a-f0-9-]+\/?$/i.test(destino.pathname) ||
+            destino.username ||
+            destino.password
+        ) {
+            throw new Error("Destino no permitido");
+        }
+
+        destino.searchParams.set("rdl:format", "PDF");
+
+        history.replaceState(null, "", location.pathname);
+
+        estado.textContent = "Generando documento PDF...";
+
+        window.location.replace(destino.href);
+
+    } catch (error) {
+        estado.textContent = "No se recibió un vínculo válido.";
+    }
 </script>
 
 </body>
