@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Descarga PDF</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 40px 20px;
+            color: #174578;
+        }
+
+        .contenedor {
+            max-width: 420px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h2>Descarga de PDF</h2>
+    <p id="estado">Preparando documento...</p>
+</div>
+
+<script>
+    const destino =
+        "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf";
+
+    document.getElementById("estado").textContent =
+        "Abriendo documento de prueba...";
+
+    window.location.replace(destino);
+</script>
+
+</body>
+</html>
